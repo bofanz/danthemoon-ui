@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "DIN Next LT Pro";
+  src: url("/fonts/DIN Next LT Pro/DINNextLTPro-BoldCondensed.OTF")
+    format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-stretch: condensed;
+}
+
+@font-face {
+  font-family: "DIN Next LT Pro";
+  src: url("/fonts/DIN Next LT Pro/DINNextLTPro-Condensed.OTF")
+    format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-stretch: condensed;
+}
+
+@font-face {
+  font-family: "DIN Next LT Pro";
+  src: url("/fonts/DIN Next LT Pro/DINNextLTPro-MediumCondensed.OTF")
+    format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-stretch: condensed;
+}
+
+@font-face {
+  font-family: "DIN Next LT Pro";
+  src: url("/fonts/DIN Next LT Pro/DINNextLTPro-BoldCondensed.OTF")
+    format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-stretch: condensed;
+}
+
+@theme {
+  --font-din-next-lt-pro: "DIN Next LT Pro", sans-serif;
+  --color-phantom: #000;
+  --color-mint: #b6dbf4;
+  --color-egg: #fff78e;
+  --cursor-default: url("/cursors-02.png"), default;
+  --cursor-pointer: url("/cursors-01.png"), pointer;
+}
+
+:root {
+  font-family: "DIN Next LT Pro", sans-serif;
+  font-stretch: condensed;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: mint egg phantom;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.polka-dot-grid {
+  display: grid;
+  grid-template-rows: repeat(auto-fill, 160px);
+  grid-gap: 80px;
+  grid-auto-flow: row;
+
+  .polka-dot {
+    background-color: var(--color-mint);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+  }
+}
+
+@media (width <= calc(2 * 160px + 1 * 80px)) {
+  .polka-dot-grid {
+    grid-template-columns: repeat(1, 160px);
+  }
+}
+
+@media (calc(2 * 160px + 1 * 80px) < width <= calc(3 * 160px + 2 * 80px)) {
+  .polka-dot-grid {
+    grid-template-columns: repeat(2, 160px);
+
+    & > *:nth-child(2n + 2) {
+      grid-column: span 2;
+      height: 160px;
+      margin-left: 240px;
+    }
+  }
+}
+
+@media (calc(3 * 160px + 2 * 80px) < width <= calc(4 * 160px + 3 * 80px)) {
+  .polka-dot-grid {
+    grid-template-columns: repeat(3, 160px);
+
+    & > *:nth-child(3n + 2),
+    & > *:nth-child(3n + 3) {
+      grid-column: span 2;
+      height: 160px;
+      margin-left: 240px;
+    }
+    & > *:nth-child(3n + 3) {
+      grid-column: span 3;
+      margin-right: 240px;
+    }
+  }
+}
+
+@media (calc(4 * 160px + 3 * 80px) < width <= calc(5 * 160px + 4 * 80px)) {
+  .polka-dot-grid {
+    grid-template-columns: repeat(4, 160px);
+
+    & > *:nth-child(4n + 2),
+    & > *:nth-child(4n + 3),
+    & > *:nth-child(4n + 4) {
+      grid-column: span 2;
+      height: 160px;
+      margin-left: 240px;
+    }
+  }
+}
+
+@media (calc(5 * 160px + 4 * 80px) < width <= calc(6 * 160px + 5 * 80px)) {
+  .polka-dot-grid {
+    grid-template-columns: repeat(5, 160px);
+
+    & > *:nth-child(5n + 2),
+    & > *:nth-child(5n + 3),
+    & > *:nth-child(5n + 4),
+    & > *:nth-child(5n + 5) {
+      grid-column: span 2;
+      height: 160px;
+      margin-left: 240px;
+    }
+    & > *:nth-child(5n + 5) {
+      grid-column: span 3;
+      margin-right: 240px;
+    }
+  }
+}
+
+@media (calc(6 * 160px + 5 * 80px) < width <= calc(7 * 160px + 6 * 80px)) {
+  .polka-dot-grid {
+    grid-template-columns: repeat(6, 160px);
+
+    & > *:nth-child(6n + 2),
+    & > *:nth-child(6n + 3),
+    & > *:nth-child(6n + 4),
+    & > *:nth-child(6n + 5),
+    & > *:nth-child(6n + 6) {
+      grid-column: span 2;
+      height: 160px;
+      margin-left: 240px;
+    }
+    & > *:nth-child(6n + 3) {
+      grid-column: span 3;
+      margin-right: 240px;
+    }
+  }
+}
+
+@media (calc(7 * 160px + 6 * 80px) < width) {
+  .polka-dot-grid {
+    grid-template-columns: repeat(7, 160px);
+
+    & > *:nth-child(7n + 2),
+    & > *:nth-child(7n + 3),
+    & > *:nth-child(7n + 4),
+    & > *:nth-child(7n + 5),
+    & > *:nth-child(7n + 6),
+    & > *:nth-child(7n + 7) {
+      grid-column: span 2;
+      height: 160px;
+      margin-left: 240px;
+    }
+    & > *:nth-child(7n + 7) {
+      grid-column: span 3;
+      margin-right: 240px;
+    }
+  }
+}
