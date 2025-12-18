@@ -2,17 +2,28 @@
 
 @font-face {
   font-family: "DIN Next LT Pro";
-  src: url("/fonts/DIN Next LT Pro/DINNextLTPro-BoldCondensed.OTF")
-    format("opentype");
-  font-weight: 700;
+  src: url("/fonts/DINNextLTPro/DINNextLTPro-Regular.OTF") format("opentype");
+  font-weight: 400;
   font-style: normal;
-  font-stretch: condensed;
 }
 
 @font-face {
   font-family: "DIN Next LT Pro";
-  src: url("/fonts/DIN Next LT Pro/DINNextLTPro-Condensed.OTF")
-    format("opentype");
+  src: url("/fonts/DINNextLTPro/DINNextLTPro-Medium.OTF") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "DIN Next LT Pro";
+  src: url("/fonts/DINNextLTPro/DINNextLTPro-Bold.OTF") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "DIN Next LT Pro";
+  src: url("/fonts/DINNextLTPro/DINNextLTPro-Condensed.OTF") format("opentype");
   font-weight: 400;
   font-style: normal;
   font-stretch: condensed;
@@ -20,7 +31,7 @@
 
 @font-face {
   font-family: "DIN Next LT Pro";
-  src: url("/fonts/DIN Next LT Pro/DINNextLTPro-MediumCondensed.OTF")
+  src: url("/fonts/DINNextLTPro/DINNextLTPro-MediumCondensed.OTF")
     format("opentype");
   font-weight: 500;
   font-style: normal;
@@ -29,7 +40,7 @@
 
 @font-face {
   font-family: "DIN Next LT Pro";
-  src: url("/fonts/DIN Next LT Pro/DINNextLTPro-BoldCondensed.OTF")
+  src: url("/fonts/DINNextLTPro/DINNextLTPro-BoldCondensed.OTF")
     format("opentype");
   font-weight: 700;
   font-style: normal;
@@ -38,21 +49,49 @@
 
 @theme {
   --font-din-next-lt-pro: "DIN Next LT Pro", sans-serif;
-  --color-phantom: #000;
+  --color-phantom: #000000;
   --color-mint: #b6dbf4;
+  --color-klein: #2a54e9;
   --color-egg: #fff78e;
+  --color-matcha: #009416;
+  --color-white: #ffffff;
+  --color-coffee: #898372;
+  --color-concrete: #dedede;
   --cursor-default: url("/cursors-02.png"), default;
   --cursor-pointer: url("/cursors-01.png"), pointer;
+  --color-primary: var(--color-mint);
+  --color-secondary: var(--color-white);
+  --color-accent: var(--color-klein);
+}
+
+[data-theme="default"] {
+  --color-primary: var(--color-white);
+  --color-secondary: var(--color-phantom);
+  --color-accent: var(--color-white);
+}
+
+[data-theme="xanh"] {
+  --color-primary: var(--color-mint);
+  --color-secondary: var(--color-white);
+  --color-accent: var(--color-klein);
+}
+
+[data-theme="vang"] {
+  --color-primary: var(--color-egg);
+  --color-secondary: var(--color-white);
+  --color-accent: var(--color-matcha);
+}
+
+[data-theme="den"] {
+  --color-primary: var(--color-concrete);
+  --color-secondary: var(--color-white);
+  --color-accent: var(--color-coffee);
 }
 
 :root {
   font-family: "DIN Next LT Pro", sans-serif;
-  font-stretch: condensed;
   line-height: 1.5;
   font-weight: 400;
-
-  color-scheme: mint egg phantom;
-
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -68,114 +107,108 @@ body {
 }
 
 h1 {
-  font-size: 4rem;
-  line-height: 1;
+  @apply text-6xl leading-none font-bold uppercase;
+}
+
+h2 {
+  @apply text-5xl leading-none font-bold uppercase;
 }
 
 .polka-dot-grid {
-  display: grid;
-  grid-template-rows: repeat(auto-fill, 160px);
-  grid-gap: 80px;
-  grid-auto-flow: row;
+  @apply grid grid-rows-[repeat(auto-fill,_160px)] gap-[80px] grid-flow-row;
 
   .polka-dot {
-    background-color: var(--color-mint);
-    aspect-ratio: 1 / 1;
-    border-radius: 50%;
+    @apply bg-primary rounded-full aspect-square cursor-pointer relative block;
+
+    &:hover {
+      @apply bg-accent;
+    }
+
+    & > .polka-dot-content {
+      @apply font-bold text-primary uppercase fixed opacity-0 hidden pointer-events-none z-90;
+    }
+  }
+
+  & > * {
+    @apply h-[160px];
   }
 }
 
-@media (width <= calc(2 * 160px + 1 * 80px)) {
+@media (width <= calc(2 * 160px)) {
   .polka-dot-grid {
-    grid-template-columns: repeat(1, 160px);
+    @apply grid-cols-[repeat(1,_160px)];
   }
 }
 
-@media (calc(2 * 160px + 1 * 80px) < width <= calc(3 * 160px + 2 * 80px)) {
+@media (calc(2 * 160px) < width <= calc(3 * 160px + 1 * 80px)) {
   .polka-dot-grid {
-    grid-template-columns: repeat(2, 160px);
+    @apply grid-cols-[repeat(2,_160px)];
 
     & > *:nth-child(2n + 2) {
-      grid-column: span 2;
-      height: 160px;
-      margin-left: 240px;
+      @apply col-span-2 ml-[240px];
     }
   }
 }
 
-@media (calc(3 * 160px + 2 * 80px) < width <= calc(4 * 160px + 3 * 80px)) {
+@media (calc(3 * 160px + 1 * 80px) < width <= calc(4 * 160px + 2 * 80px)) {
   .polka-dot-grid {
-    grid-template-columns: repeat(3, 160px);
+    @apply grid-cols-[repeat(3,_160px)];
 
     & > *:nth-child(3n + 2),
     & > *:nth-child(3n + 3) {
-      grid-column: span 2;
-      height: 160px;
-      margin-left: 240px;
+      @apply col-span-2  ml-[240px];
     }
     & > *:nth-child(3n + 3) {
-      grid-column: span 3;
-      margin-right: 240px;
+      @apply col-span-3 mr-[240px];
     }
   }
 }
 
-@media (calc(4 * 160px + 3 * 80px) < width <= calc(5 * 160px + 4 * 80px)) {
+@media (calc(4 * 160px + 2 * 80px) < width <= calc(5 * 160px + 3 * 80px)) {
   .polka-dot-grid {
-    grid-template-columns: repeat(4, 160px);
+    @apply grid-cols-[repeat(4,_160px)];
 
     & > *:nth-child(4n + 2),
     & > *:nth-child(4n + 3),
     & > *:nth-child(4n + 4) {
-      grid-column: span 2;
-      height: 160px;
-      margin-left: 240px;
+      @apply col-span-2 ml-[240px];
     }
   }
 }
 
-@media (calc(5 * 160px + 4 * 80px) < width <= calc(6 * 160px + 5 * 80px)) {
+@media (calc(5 * 160px + 3 * 80px) < width <= calc(6 * 160px + 4 * 80px)) {
   .polka-dot-grid {
-    grid-template-columns: repeat(5, 160px);
+    @apply grid-cols-[repeat(5,_160px)];
 
     & > *:nth-child(5n + 2),
     & > *:nth-child(5n + 3),
     & > *:nth-child(5n + 4),
     & > *:nth-child(5n + 5) {
-      grid-column: span 2;
-      height: 160px;
-      margin-left: 240px;
+      @apply col-span-2 ml-[240px];
     }
     & > *:nth-child(5n + 5) {
-      grid-column: span 3;
-      margin-right: 240px;
+      @apply col-span-3 mr-[240px];
     }
   }
 }
 
-@media (calc(6 * 160px + 5 * 80px) < width <= calc(7 * 160px + 6 * 80px)) {
+@media (calc(6 * 160px + 4 * 80px) < width <= calc(7 * 160px + 5 * 80px)) {
   .polka-dot-grid {
-    grid-template-columns: repeat(6, 160px);
+    @apply grid-cols-[repeat(6,_160px)];
 
     & > *:nth-child(6n + 2),
     & > *:nth-child(6n + 3),
     & > *:nth-child(6n + 4),
     & > *:nth-child(6n + 5),
     & > *:nth-child(6n + 6) {
-      grid-column: span 2;
-      height: 160px;
-      margin-left: 240px;
-    }
-    & > *:nth-child(6n + 3) {
-      grid-column: span 3;
-      margin-right: 240px;
+      @apply col-span-2 ml-[240px];
     }
   }
 }
 
-@media (calc(7 * 160px + 6 * 80px) < width) {
+@media (calc(7 * 160px + 5 * 80px) < width) {
   .polka-dot-grid {
-    grid-template-columns: repeat(7, 160px);
+    @apply grid-cols-[repeat(7,_160px)];
 
     & > *:nth-child(7n + 2),
     & > *:nth-child(7n + 3),
@@ -183,13 +216,10 @@ h1 {
     & > *:nth-child(7n + 5),
     & > *:nth-child(7n + 6),
     & > *:nth-child(7n + 7) {
-      grid-column: span 2;
-      height: 160px;
-      margin-left: 240px;
+      @apply col-span-2 ml-[240px];
     }
     & > *:nth-child(7n + 7) {
-      grid-column: span 3;
-      margin-right: 240px;
+      @apply col-span-3 mr-[240px];
     }
   }
 }

@@ -5,18 +5,13 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import Home from "./pages/home.tsx";
 import gsap from "gsap";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Patisserie } from "./pages/patisserie.tsx";
 import { Dictionary } from "./pages/dictionary.tsx";
 import { DictionaryItem } from "./pages/dictionary-item.tsx";
 import { Notebook } from "./pages/notebook.tsx";
 
-gsap.registerPlugin(ScrollSmoother);
-
-// let smoother = ScrollSmoother.create({
-//   smooth: 2,
-//   effects: true,
-//   normalizeScroll: true,
-// });
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

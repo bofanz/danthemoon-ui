@@ -8,14 +8,14 @@ export function Menu() {
     { name: "Notebook", path: "/notebook" },
   ];
   return (
-    <nav className="font-din-next-lt-pro font-bold font-stretch-condensed uppercase text-2xl leading-none">
+    <nav className="font-din-next-lt-pro font-bold uppercase text-2xl leading-none">
       {menuItems.map((item) => (
-        <NavLink
-          to={item.path}
-          key={item.name}
-          className="block hover:underline"
-        >
-          {item.name}
+        <NavLink to={item.path} key={item.name} className="block w-fit">
+          {({ isActive }) => (
+            <span className={`hover:underline ${isActive ? "underline" : ""}`}>
+              {item.name}
+            </span>
+          )}
         </NavLink>
       ))}
     </nav>
