@@ -58,7 +58,13 @@ export function Notebook() {
         ref={main}
       >
         <div id="smooth-content" className="pl-40">
-          <PolkaDotGrid items={entries.map((e) => e.wordOrPhrase)} />
+          <PolkaDotGrid
+            items={entries.map((e) => ({
+              id: e.wordOrPhrase,
+              route: `/notebook/${e.wordOrPhrase}`,
+              label: e.wordOrPhrase,
+            }))}
+          />
         </div>
       </div>
     </div>

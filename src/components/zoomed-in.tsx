@@ -3,13 +3,13 @@ import { Back } from "../components/back";
 import { useContext, useState, useEffect } from "react";
 import { ApiContext } from "../contexts/api-context";
 
-export function DictionaryItem() {
+export function ZoomedIn() {
   const { id } = useParams();
   const { dictApiHost } = useContext(ApiContext);
   const [entries, setEntries] = useState<any[]>([]);
 
   useEffect(() => {
-    async function fetchProjects() {
+    async function fetchData() {
       try {
         const response = await fetch(`${dictApiHost}/entries`, {
           method: "GET",
@@ -23,7 +23,7 @@ export function DictionaryItem() {
         console.error("Failed to fetch projects:", error);
       }
     }
-    fetchProjects();
+    fetchData();
   }, []);
 
   return (
