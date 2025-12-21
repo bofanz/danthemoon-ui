@@ -30,11 +30,9 @@ export function Capsule() {
   return (
     <div className="dictionary-item h-full bg-primary">
       <Header showBack showNav pageTitle={capsule ? capsule.name : id} />
-      <div className="h-full overflow-y-auto overflow-x-clip pl-40 flex p-4 gap-4 text-accent">
-        <div className="w-[calc(100%*1/3)] content-center"></div>
-        <div className="w-[calc(100%*2/3)]pr-4">
-          {capsule && capsule.content}
-        </div>
+      <div className="h-full overflow-y-auto overflow-x-clip pl-40 p-4 gap-4 text-accent grid grid-cols-[repeat(4,1fr)]">
+        <div></div>
+        <div className="col-span-3">{capsule && capsule.content}</div>
       </div>
     </div>
   );

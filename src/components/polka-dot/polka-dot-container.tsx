@@ -24,7 +24,7 @@ export function PolkaDotContainer({
 
   useEffect(() => {
     document.documentElement.dataset.theme = data.theme;
-  }, []);
+  }, [data.theme]);
 
   return (
     <div className="bg-secondary text-black fixed top-0 left-0 bottom-0 right-0">
