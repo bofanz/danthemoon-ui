@@ -13,6 +13,7 @@ export interface PolkaDotItem {
 export function PolkaDot({ item }: { item: PolkaDotItem }) {
   const polkaDotRef = useRef<HTMLAnchorElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
+  const bgRef = useRef<HTMLDivElement | null>(null);
   const [hovered, setHovered] = useState(false);
   // eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
   const xTo = useRef<Function | null>(null),
@@ -38,11 +39,21 @@ export function PolkaDot({ item }: { item: PolkaDotItem }) {
         opacity: 0,
         display: "hidden",
       });
+      gsap.to(bgRef.current, {
+        backgroundColor: "var(--color-primary)",
+        filter: "blur(8px)",
+        duration: 1,
+      });
       return;
     }
     gsap.to(contentRef.current, {
       opacity: 1,
       display: "block",
+    });
+    gsap.to(bgRef.current, {
+      backgroundColor: "var(--color-accent)",
+      filter: "blur(0px)",
+      duration: 1,
     });
   }, [hovered]);
 
@@ -52,27 +63,30 @@ export function PolkaDot({ item }: { item: PolkaDotItem }) {
   });
 
   return (
-    <NavLink
-      to={item.route}
-      className="polka-dot"
-      ref={polkaDotRef}
-      onMouseMove={(e: ReactMouseEvent) => {
-        // This is due to PolkaDot being inside ScrollSmoother
-        moveContent(
-          e.clientX - polkaDotRef.current!.getBoundingClientRect().left,
-          e.clientY - polkaDotRef.current!.getBoundingClientRect().top
-        );
-      }}
-      onMouseEnter={() => {
-        setHovered(true);
-      }}
-      onMouseLeave={() => {
-        setHovered(false);
-      }}
-    >
-      <div className="polka-dot-content" ref={contentRef}>
-        {item.label}
-      </div>
-    </NavLink>
+    <>
+      <NavLink
+        to={item.route}
+        className="polka-dot"
+        ref={polkaDotRef}
+        onMouseMove={(e: ReactMouseEvent) => {
+          // This is due to PolkaDot being inside ScrollSmoother
+          moveContent(
+            e.clientX - polkaDotRef.current!.getBoundingClientRect().left,
+            e.clientY - polkaDotRef.current!.getBoundingClientRect().top
+          );
+        }}
+        onMouseEnter={() => {
+          setHovered(true);
+        }}
+        onMouseLeave={() => {
+          setHovered(false);
+        }}
+      >
+        <div className="polka-dot-content" ref={contentRef}>
+          {item.label}
+        </div>
+        <div className="polka-dot-bg" ref={bgRef}></div>
+      </NavLink>
+    </>
   );
 }

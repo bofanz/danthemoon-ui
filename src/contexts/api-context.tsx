@@ -1,10 +1,11 @@
 import { createContext } from "react";
 
 export const apiContextData = {
-  dictApiHost: "https://v1lnvf2bqe.execute-api.eu-west-3.amazonaws.com/dev",
-  // dictionaryApiHost:
+  apiHost: "https://api.danthemoon.com",
+  filesApiHost: "https://files.danthemoon.com",
 };
 
 export const ApiContext = createContext<{
-  dictApiHost: string;
+  apiHost: string;
+  filesApiHost: string;
 }>(apiContextData);

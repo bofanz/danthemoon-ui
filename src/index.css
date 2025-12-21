@@ -50,18 +50,20 @@
 @theme {
   --font-din-next-lt-pro: "DIN Next LT Pro", sans-serif;
   --color-phantom: #000000;
-  --color-mint: #b6dbf4;
+  --color-mint: #b9efff;
   --color-klein: #2a54e9;
   --color-egg: #fff78e;
   --color-matcha: #009416;
   --color-white: #ffffff;
-  --color-coffee: #898372;
+  --color-coffee: #000000cc;
   --color-concrete: #dedede;
   --cursor-default: url("/cursors-02.png"), default;
   --cursor-pointer: url("/cursors-01.png"), pointer;
   --color-primary: var(--color-mint);
   --color-secondary: var(--color-white);
   --color-accent: var(--color-klein);
+  --polka-dot-diameter: 160px;
+  --polka-dot-spacing: 40px;
 }
 
 [data-theme="default"] {
@@ -107,108 +109,119 @@ body {
 }
 
 h1 {
-  @apply text-6xl leading-none font-bold uppercase;
+  @apply text-6xl leading-none font-bold uppercase font-stretch-condensed;
 }
 
 h2 {
-  @apply text-5xl leading-none font-bold uppercase;
+  @apply text-5xl leading-none font-bold uppercase font-stretch-condensed;
+}
+
+.welcome-bg {
+  @apply fixed top-0 left-0 w-full h-full object-cover;
 }
 
 .polka-dot-grid {
-  @apply grid grid-rows-[repeat(auto-fill,_160px)] gap-[80px] grid-flow-row;
+  @apply grid grid-rows-[repeat(auto-fill,var(--polka-dot-diameter))] gap-[var(--polka-dot-spacing)] grid-flow-row;
+
+  .polka-dot-wrapper {
+    @apply flex justify-end;
+  }
 
   .polka-dot {
-    @apply bg-primary rounded-full aspect-square cursor-pointer relative block;
-
-    &:hover {
-      @apply bg-accent;
-    }
+    @apply rounded-full aspect-square cursor-pointer relative block;
 
     & > .polka-dot-content {
-      @apply font-bold text-primary uppercase fixed opacity-0 hidden pointer-events-none z-90;
+      @apply font-stretch-condensed text-primary uppercase fixed opacity-0 hidden pointer-events-none z-90 text-xl;
+    }
+
+    & > .polka-dot-bg {
+      @apply bg-primary rounded-full aspect-square blur-[8px];
+      will-change: transform;
     }
   }
 
   & > * {
-    @apply h-[160px];
+    @apply h-[var(--polka-dot-diameter)];
   }
 }
 
+/* TODO: media boundaries need to be recalculated */
+
 @media (width <= calc(2 * 160px)) {
   .polka-dot-grid {
-    @apply grid-cols-[repeat(1,_160px)];
+    @apply grid-cols-[repeat(1,var(--polka-dot-diameter))];
   }
 }
 
 @media (calc(2 * 160px) < width <= calc(3 * 160px + 1 * 80px)) {
   .polka-dot-grid {
-    @apply grid-cols-[repeat(2,_160px)];
+    @apply grid-cols-[repeat(2,var(--polka-dot-diameter))];
 
     & > *:nth-child(2n + 2) {
-      @apply col-span-2 ml-[240px];
+      @apply col-span-2;
     }
   }
 }
 
 @media (calc(3 * 160px + 1 * 80px) < width <= calc(4 * 160px + 2 * 80px)) {
   .polka-dot-grid {
-    @apply grid-cols-[repeat(3,_160px)];
+    @apply grid-cols-[repeat(3,var(--polka-dot-diameter))];
 
     & > *:nth-child(3n + 2),
     & > *:nth-child(3n + 3) {
-      @apply col-span-2  ml-[240px];
+      @apply col-span-2;
     }
     & > *:nth-child(3n + 3) {
-      @apply col-span-3 mr-[240px];
+      @apply col-span-3 justify-center;
     }
   }
 }
 
 @media (calc(4 * 160px + 2 * 80px) < width <= calc(5 * 160px + 3 * 80px)) {
   .polka-dot-grid {
-    @apply grid-cols-[repeat(4,_160px)];
+    @apply grid-cols-[repeat(4,var(--polka-dot-diameter))];
 
     & > *:nth-child(4n + 2),
     & > *:nth-child(4n + 3),
     & > *:nth-child(4n + 4) {
-      @apply col-span-2 ml-[240px];
+      @apply col-span-2;
     }
   }
 }
 
 @media (calc(5 * 160px + 3 * 80px) < width <= calc(6 * 160px + 4 * 80px)) {
   .polka-dot-grid {
-    @apply grid-cols-[repeat(5,_160px)];
+    @apply grid-cols-[repeat(5,var(--polka-dot-diameter))];
 
     & > *:nth-child(5n + 2),
     & > *:nth-child(5n + 3),
     & > *:nth-child(5n + 4),
     & > *:nth-child(5n + 5) {
-      @apply col-span-2 ml-[240px];
+      @apply col-span-2;
     }
     & > *:nth-child(5n + 5) {
-      @apply col-span-3 mr-[240px];
+      @apply col-span-3 justify-center;
     }
   }
 }
 
 @media (calc(6 * 160px + 4 * 80px) < width <= calc(7 * 160px + 5 * 80px)) {
   .polka-dot-grid {
-    @apply grid-cols-[repeat(6,_160px)];
+    @apply grid-cols-[repeat(6,var(--polka-dot-diameter))];
 
     & > *:nth-child(6n + 2),
     & > *:nth-child(6n + 3),
     & > *:nth-child(6n + 4),
     & > *:nth-child(6n + 5),
     & > *:nth-child(6n + 6) {
-      @apply col-span-2 ml-[240px];
+      @apply col-span-2;
     }
   }
 }
 
 @media (calc(7 * 160px + 5 * 80px) < width) {
   .polka-dot-grid {
-    @apply grid-cols-[repeat(7,_160px)];
+    @apply grid-cols-[repeat(7,var(--polka-dot-diameter))];
 
     & > *:nth-child(7n + 2),
     & > *:nth-child(7n + 3),
@@ -216,10 +229,10 @@ h2 {
     & > *:nth-child(7n + 5),
     & > *:nth-child(7n + 6),
     & > *:nth-child(7n + 7) {
-      @apply col-span-2 ml-[240px];
+      @apply col-span-2;
     }
     & > *:nth-child(7n + 7) {
-      @apply col-span-3 mr-[240px];
+      @apply col-span-3 justify-center;
     }
   }
 }
