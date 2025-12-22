@@ -1,7 +1,8 @@
 import { useContext, useEffect, useState } from "react";
 import { Header, PolkaDotContainer } from "../components";
 import { ApiContext } from "../contexts/api-context";
-import { useSearchParams, type URLSearchParamsInit } from "react-router";
+import { useSearchParams } from "react-router";
+import { CAPSULE_CATEGORY_THEME_MAP, Theme } from "../constants";
 
 export interface Capsule {
   id: string;
@@ -16,20 +17,16 @@ export interface CapsuleCategory {
   name: string;
 }
 
-export default function Home() {
+export default function Capsules() {
   const { apiHost } = useContext(ApiContext);
   const [capsules, setCapsules] = useState<Capsule[]>([]);
   const [capsuleCategories, setcapsuleCategories] = useState<CapsuleCategory[]>(
     []
   );
-
-  const [options, setOptions] = useState<
-    { label: string; searchParams: URLSearchParamsInit }[]
-  >([]);
   const [searchParams] = useSearchParams();
 
   useEffect(() => {
-    async function fetchProjects() {
+    async function fetchCapsuleCategories() {
       try {
         const response = await fetch(`${apiHost}/capsule-categories`, {
           method: "GET",
@@ -43,11 +40,11 @@ export default function Home() {
         console.error("Failed to fetch capsule categories:", error);
       }
     }
-    fetchProjects();
+    fetchCapsuleCategories();
   }, [apiHost]);
 
   useEffect(() => {
-    async function fetchProjects() {
+    async function fetchCapsules() {
       try {
         const response = await fetch(
           `${apiHost}/capsules?${new URLSearchParams(searchParams)}`,
@@ -64,28 +61,35 @@ export default function Home() {
         console.error("Failed to fetch capsules:", error);
       }
     }
-    fetchProjects();
+    fetchCapsules();
   }, [apiHost, searchParams]);
+
+  useEffect(() => {
+    const theme =
+      CAPSULE_CATEGORY_THEME_MAP[searchParams.get("category") as string] ||
+      Theme.XANH;
+    document.documentElement.dataset.theme = theme;
+  }, [searchParams]);
 
   return (
     <>
       <Header
         showCurrent
         showNav
-        pageSearchOptions={capsuleCategories.map((cC) => ({
-          label: cC.name,
-          searchParams: { category: cC.id },
-        }))}
+        pageSearchOptions={[
+          { label: "Everything", searchParams: {} },
+          ...capsuleCategories.map((cC) => ({
+            label: cC.name,
+            searchParams: { category: cC.id },
+          })),
+        ]}
       />
       <PolkaDotContainer
-        data={{
-          items: capsules.map((c) => ({
-            id: c.id,
-            route: `${c.id}`,
-            label: c.name,
-          })),
-          theme: "xanh",
-        }}
+        items={capsules.map((c) => ({
+          id: c.id,
+          route: `${c.id}`,
+          label: c.name,
+        }))}
       />
     </>
   );

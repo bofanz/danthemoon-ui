@@ -5,7 +5,6 @@ import {
   type URLSearchParamsInit,
 } from "react-router";
 import { APP_TITLE } from "../constants";
-import type { RefObject } from "react";
 
 export function Header({
   pageTitle,
@@ -25,7 +24,7 @@ export function Header({
   const location = useLocation();
   const navItems = [
     { label: "Welcome", to: "/" },
-    { label: "Home", to: "/home" },
+    { label: "Capsules", to: "/capsules" },
     { label: "About", to: "/about" },
   ];
   const [, setSearchParams] = useSearchParams();

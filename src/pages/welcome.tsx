@@ -3,15 +3,16 @@ import { ApiContext } from "../contexts/api-context";
 import { Header } from "../components";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { Theme } from "../constants";
 
 export function Welcome() {
   const { filesApiHost } = useContext(ApiContext);
   const [bgLoaded, setBgLoaded] = useState<boolean>(false);
   const headerRef = useRef<HTMLDivElement>(null);
+  document.documentElement.dataset.theme = Theme.XANH;
 
   useGSAP(() => {
     if (bgLoaded) {
-      console.log("dwdsd");
       gsap.to(headerRef.current, {
         opacity: 1,
         display: "block",
@@ -28,7 +29,7 @@ export function Welcome() {
         onLoad={() => setBgLoaded(true)}
       />
       <div ref={headerRef} className="opacity-0 hidden">
-        <Header pageOptions={[{ label: "Enter", to: "home" }]} />
+        <Header pageOptions={[{ label: "Enter", to: "capsules" }]} />
       </div>
     </div>
   );

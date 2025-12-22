@@ -50,13 +50,15 @@
 @theme {
   --font-din-next-lt-pro: "DIN Next LT Pro", sans-serif;
   --color-phantom: #000000;
-  --color-mint: #b9efff;
+  --color-mint: #b6dbf4;
   --color-klein: #2a54e9;
   --color-egg: #fff78e;
   --color-matcha: #009416;
   --color-white: #ffffff;
-  --color-coffee: #000000cc;
+  --color-coffee: #b7ad85;
   --color-concrete: #dedede;
+  --color-dan: #ea1919;
+  --color-love: #ffc4c4;
   --cursor-default: url("/cursors-02.png"), default;
   --cursor-pointer: url("/cursors-01.png"), pointer;
   --color-primary: var(--color-mint);
@@ -90,6 +92,12 @@
   --color-accent: var(--color-coffee);
 }
 
+[data-theme="do"] {
+  --color-primary: var(--color-love);
+  --color-secondary: var(--color-white);
+  --color-accent: var(--color-dan);
+}
+
 :root {
   font-family: "DIN Next LT Pro", sans-serif;
   line-height: 1.5;
@@ -106,6 +114,7 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
+  cursor: var(--cursor-default);
 }
 
 h1 {
@@ -114,6 +123,10 @@ h1 {
 
 h2 {
   @apply text-5xl leading-none font-bold uppercase font-stretch-condensed;
+}
+
+h3 {
+  @apply text-4xl leading-none uppercase font-stretch-condensed;
 }
 
 .welcome-bg {
@@ -176,6 +189,8 @@ h2 {
     }
   }
 }
+
+/* x * 160 + (x-2) * 80 = w, 240 x = 80 w + 160, x = (80 w + 160) / 240 */
 
 @media (calc(4 * 160px + 2 * 80px) < width <= calc(5 * 160px + 3 * 80px)) {
   .polka-dot-grid {

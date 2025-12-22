@@ -1,14 +1,10 @@
 import { useGSAP } from "@gsap/react";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { PolkaDotGrid } from "./polka-dot-grid";
 import type { PolkaDotItem } from "./polka-dot";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 
-export function PolkaDotContainer({
-  data,
-}: {
-  data: { theme: "xanh" | "vang" | "den"; items: PolkaDotItem[] };
-}) {
+export function PolkaDotContainer({ items }: { items: PolkaDotItem[] }) {
   const main = useRef(null);
   const smoother = useRef<ScrollSmoother | null>(null);
 
@@ -22,10 +18,6 @@ export function PolkaDotContainer({
     { scope: main }
   );
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = data.theme;
-  }, [data.theme]);
-
   return (
     <div className="bg-secondary text-black fixed top-0 left-0 bottom-0 right-0">
       <div
@@ -34,7 +26,7 @@ export function PolkaDotContainer({
         ref={main}
       >
         <div id="smooth-content" className="pl-40 flex justify-end">
-          <PolkaDotGrid items={data.items} />
+          <PolkaDotGrid items={items} />
         </div>
       </div>
     </div>
